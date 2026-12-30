@@ -1,4 +1,4 @@
-const CACHE='klevenz-einsatzheld-0.9.18';const PREFIX='klevenz-einsatzheld-';
+const CACHE='klevenz-einsatzheld-0.9.20';const PREFIX='klevenz-einsatzheld-';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(new URL(f,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

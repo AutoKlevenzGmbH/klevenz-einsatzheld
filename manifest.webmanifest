@@ -4,7 +4,7 @@
   "short_name": "Klevenz",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "background_color": "#10191f",
   "theme_color": "#10191f",
   "lang": "de",
@@ -22,5 +22,9 @@
       "purpose": "any"
     }
   ],
-  "orientation": "landscape"
+  "orientation": "landscape",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ]
 }
